@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block title %}{{ person.get_full_name|default:person.username }}{% endblock %}
+{% block breadcrumb %}People / Details{% endblock %}
+{% block content %}
+<div class="page-heading">
+  <div>
+    <a class="back-link" href="{% url 'accounts:people' person.role %}">← Back to {{ person.get_role_display|lower }}s</a>
+    <h1>{{ person.get_full_name|default:person.username }}</h1>
+    <p>{{ person.get_role_display }} account details.</p>
+  </div>
+  <a class="btn btn-outline-green" href="{% url 'accounts:person_edit' person.pk %}">Edit details</a>
+</div>
+<div class="detail-grid">
+  <section class="panel">
+    <span class="eyebrow text-green">PROFILE</span><h2>Account information</h2>
+    <dl class="detail-list">
+      <dt>Username</dt><dd>{{ person.username }}</dd>
+      <dt>Email</dt><dd>{{ person.email|default:'Not provided' }}</dd>
+      <dt>Account status</dt><dd>{% if person.is_active %}Active{% else %}Inactive{% endif %}</dd>
+    </dl>
+    <div class="heading-actions justify-content-start">
+      <form method="post" action="{% url 'accounts:toggle_account' person.pk %}">{% csrf_token %}<button class="btn {% if person.is_active %}btn-outline-danger{% else %}btn-primary-green{% endif %}">{% if person.is_active %}Deactivate account{% else %}Activate account{% endif %}</button></form>
+      <a class="btn btn-outline-danger" href="{% url 'accounts:person_delete' person.pk %}">Delete account</a>
+    </div>
+  </section>
+  <section class="panel">
+    <span class="eyebrow text-green">ACADEMICS</span>
+    <h2>{% if person.role == 'teacher' %}Assigned courses{% else %}Enrolled courses{% endif %}</h2>
+    {% for course in courses %}<div class="list-row"><div><strong>{{ course.code }} · {{ course.title }}</strong><small>{{ course.credit_hours }} credit hours</small></div><span class="pill {% if course.is_active %}pill-active{% else %}pill-inactive{% endif %}">{% if course.is_active %}Active{% else %}Inactive{% endif %}</span></div>{% empty %}<div class="empty-state"><span>No courses linked to this account yet.</span></div>{% endfor %}
+  </section>
+</div>
+{% endblock %}

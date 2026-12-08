@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 270" fill="none" role="img" aria-labelledby="title desc">
+  <title id="title">Books and a small campus plant</title>
+  <desc id="desc">A soft botanical illustration of stacked books beside a potted sprout.</desc>
+  <ellipse cx="184" cy="241" rx="137" ry="13" fill="#29372D" opacity=".10"/>
+  <path d="M62 171c0-7 6-13 13-13h117c9 0 16 7 16 16v54H78c-9 0-16-7-16-16v-41Z" fill="#D9CBAE"/>
+  <path d="M62 171c0-7 6-13 13-13h117c9 0 16 7 16 16v8H62v-11Z" fill="#FBF9F3"/>
+  <path d="M71 196h127v24H78c-4 0-7-3-7-7v-17Z" fill="#71866C"/>
+  <path d="M71 196h127v8H71v-8Z" fill="#A9B99F"/>
+  <path d="M94 112c0-8 6-14 14-14h118c8 0 14 6 14 14v62H108c-8 0-14-6-14-14v-48Z" fill="#B99583"/>
+  <path d="M94 112c0-8 6-14 14-14h118c8 0 14 6 14 14v9H94v-9Z" fill="#FBF9F3"/>
+  <path d="M110 140h114v8H110z" fill="#F0EBDD"/>
+  <path d="M110 156h88v5h-88z" fill="#F0EBDD"/>
+  <path d="M256 185c0-5 4-9 9-9h51c5 0 9 4 9 9l-8 44h-53l-8-44Z" fill="#B99583"/>
+  <path d="M253 181c0-5 4-9 9-9h57c5 0 9 4 9 9v9h-75v-9Z" fill="#D9CBAE"/>
+  <path d="M283 173c1-20-2-34-9-48m10 48c-1-24 6-43 21-58m-20 51c-10-17-22-26-37-28" stroke="#566C51" stroke-linecap="round" stroke-width="5"/>
+  <path d="M273 132c-17 1-27-7-29-22 16-2 27 5 29 22Zm19-18c1-17 10-28 26-31 2 16-8 27-26 31Zm-18-11c-14-8-18-20-12-34 14 7 19 18 12 34Z" fill="#A9B99F"/>
+  <circle cx="74" cy="77" r="5" fill="#B99583"/><path d="m270 66 5 9 10 2-7 7 2 10-10-5-9 5 2-10-8-7 11-2 4-9Z" fill="#D9CBAE"/>
+</svg>

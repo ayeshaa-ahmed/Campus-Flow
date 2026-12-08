@@ -1,0 +1,49 @@
+{% load static %}<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Campus-Flow{% endblock %} · Learn, Connect, Grow</title>
+  <meta name="theme-color" content="#B85F79">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="{% static 'css/campus-flow.css' %}" rel="stylesheet">
+</head>
+<body class="{% if user.is_authenticated %}app-body{% else %}public-body{% endif %}">
+<a class="skip-link" href="#main-content">Skip to main content</a>
+{% if user.is_authenticated %}
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="{% url 'dashboard:home' %}"><span class="brand-mark"><i aria-hidden="true" class="bi bi-mortarboard-fill"></i></span><span>Campus<span class="brand-light">-Flow</span><small>Learn, Connect, Grow</small></span></a>
+    <div class="side-label">WORKSPACE</div>
+    <nav class="side-nav" aria-label="Workspace navigation">
+      {% if user.role == 'admin' %}
+      <a class="side-link {% if request.resolver_match.url_name == 'admin' or request.resolver_match.url_name == 'password_change' or request.resolver_match.url_name == 'password_change_done' %}active{% endif %}" href="{% url 'dashboard:admin' %}" {% if request.resolver_match.url_name == 'admin' or request.resolver_match.url_name == 'password_change' or request.resolver_match.url_name == 'password_change_done' %}aria-current="page"{% endif %}><i class="bi bi-grid-1x2" aria-hidden="true"></i> Overview</a>
+      <a class="side-link {% if request.resolver_match.url_name == 'people' and request.resolver_match.kwargs.role == 'student' or request.resolver_match.url_name == 'person_create' or request.resolver_match.url_name == 'person_detail' and person.role == 'student' or request.resolver_match.url_name == 'person_edit' and form.instance.role == 'student' %}active{% endif %}" href="{% url 'accounts:people' 'student' %}" {% if request.resolver_match.url_name == 'people' and request.resolver_match.kwargs.role == 'student' or request.resolver_match.url_name == 'person_create' or request.resolver_match.url_name == 'person_detail' and person.role == 'student' or request.resolver_match.url_name == 'person_edit' and form.instance.role == 'student' %}aria-current="page"{% endif %}><i class="bi bi-people" aria-hidden="true"></i> Students</a>
+      <a class="side-link {% if request.resolver_match.url_name == 'people' and request.resolver_match.kwargs.role == 'teacher' or request.resolver_match.url_name == 'person_detail' and person.role == 'teacher' or request.resolver_match.url_name == 'person_edit' and form.instance.role == 'teacher' %}active{% endif %}" href="{% url 'accounts:people' 'teacher' %}" {% if request.resolver_match.url_name == 'people' and request.resolver_match.kwargs.role == 'teacher' or request.resolver_match.url_name == 'person_detail' and person.role == 'teacher' or request.resolver_match.url_name == 'person_edit' and form.instance.role == 'teacher' %}aria-current="page"{% endif %}><i class="bi bi-person-workspace" aria-hidden="true"></i> Teachers</a>
+      <a class="side-link {% if request.resolver_match.namespace == 'courses' %}active{% endif %}" href="{% url 'courses:list' %}" {% if request.resolver_match.namespace == 'courses' %}aria-current="page"{% endif %}><i class="bi bi-journal-bookmark" aria-hidden="true"></i> Courses</a>
+      <a class="side-link {% if request.resolver_match.url_name == 'registration_requests' or request.resolver_match.url_name == 'registration_decision' %}active{% endif %}" href="{% url 'accounts:registration_requests' %}" {% if request.resolver_match.url_name == 'registration_requests' or request.resolver_match.url_name == 'registration_decision' %}aria-current="page"{% endif %}><i class="bi bi-person-check" aria-hidden="true"></i> Requests <span class="nav-dot" aria-hidden="true"></span></a>
+      {% elif user.role == 'teacher' %}
+      <a class="side-link {% if request.resolver_match.url_name == 'teacher' %}active{% endif %}" href="{% url 'dashboard:teacher' %}" {% if request.resolver_match.url_name == 'teacher' %}aria-current="page"{% endif %}><i class="bi bi-grid-1x2" aria-hidden="true"></i> Overview</a>
+      <a class="side-link {% if request.resolver_match.namespace == 'attendance' and request.resolver_match.url_name != 'my_attendance' %}active{% endif %}" href="{% url 'attendance:teacher_courses' %}" {% if request.resolver_match.namespace == 'attendance' and request.resolver_match.url_name != 'my_attendance' %}aria-current="page"{% endif %}><i class="bi bi-calendar2-check" aria-hidden="true"></i> Attendance</a>
+      <a class="side-link {% if request.resolver_match.url_name == 'my_profile' and request.resolver_match.namespace == 'teachers' or request.resolver_match.url_name == 'password_change' or request.resolver_match.url_name == 'password_change_done' %}active{% endif %}" href="{% url 'teachers:my_profile' %}" {% if request.resolver_match.url_name == 'my_profile' and request.resolver_match.namespace == 'teachers' or request.resolver_match.url_name == 'password_change' or request.resolver_match.url_name == 'password_change_done' %}aria-current="page"{% endif %}><i class="bi bi-person" aria-hidden="true"></i> My profile</a>
+      {% else %}
+      <a class="side-link {% if request.resolver_match.url_name == 'student' %}active{% endif %}" href="{% url 'dashboard:student' %}" {% if request.resolver_match.url_name == 'student' %}aria-current="page"{% endif %}><i class="bi bi-grid-1x2" aria-hidden="true"></i> Overview</a>
+      <a class="side-link {% if request.resolver_match.url_name == 'my_attendance' %}active{% endif %}" href="{% url 'attendance:my_attendance' %}" {% if request.resolver_match.url_name == 'my_attendance' %}aria-current="page"{% endif %}><i class="bi bi-calendar2-check" aria-hidden="true"></i> My attendance</a>
+      <a class="side-link {% if request.resolver_match.url_name == 'my_profile' and request.resolver_match.namespace == 'students' or request.resolver_match.url_name == 'password_change' or request.resolver_match.url_name == 'password_change_done' %}active{% endif %}" href="{% url 'students:my_profile' %}" {% if request.resolver_match.url_name == 'my_profile' and request.resolver_match.namespace == 'students' or request.resolver_match.url_name == 'password_change' or request.resolver_match.url_name == 'password_change_done' %}aria-current="page"{% endif %}><i class="bi bi-person" aria-hidden="true"></i> My profile</a>
+      {% endif %}
+    </nav>
+    <div class="sidebar-bottom"><div class="help-card"><span class="help-icon"><i aria-hidden="true" class="bi bi-stars"></i></span><strong>Keep growing</strong><p>Small steps today create bright futures.</p></div><div class="sidebar-footer">© Campus-Flow 2026</div></div>
+  </aside>
+  <button class="sidebar-backdrop" id="sidebarBackdrop" type="button" aria-label="Close navigation" tabindex="-1" hidden></button>
+  <main class="main-area{% if request.resolver_match.namespace == 'attendance' and request.resolver_match.url_name == 'record' %} attendance-record-page{% endif %}" id="main-content">
+    <header class="topbar"><button class="icon-button menu-toggle" id="menuToggle" type="button" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false"><i class="bi bi-list" aria-hidden="true"></i></button><div class="crumb">Campus-Flow <i class="bi bi-chevron-right" aria-hidden="true"></i> {% block breadcrumb %}Workspace{% endblock %}</div><div class="top-user"><span class="avatar" aria-hidden="true">{{ user.first_name|default:user.username|slice:':1'|upper }}</span><span class="top-user-name">{{ user.get_full_name|default:user.username }}<small>{{ user.get_role_display }} · <a href="{% url 'accounts:password_change' %}">Change password</a></small></span><form method="post" action="{% url 'accounts:logout' %}">{% csrf_token %}<button class="icon-button" title="Sign out" aria-label="Sign out"><i class="bi bi-box-arrow-right" aria-hidden="true"></i></button></form></div></header>
+    <section class="content-area{% if request.resolver_match.url_name == 'admin' or request.resolver_match.url_name == 'teacher' or request.resolver_match.url_name == 'student' %} dashboard-home{% endif %}">
+      {% if messages %}<div class="messages">{% for message in messages %}<div class="alert alert-{{ message.tags|default:'info' }} alert-dismissible fade show" role="status">{{ message }}<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button></div>{% endfor %}</div>{% endif %}
+      {% if request.resolver_match.url_name == 'login' or request.resolver_match.url_name == 'register' %}<section class="panel signed-in-message" role="status"><span class="large-icon"><i class="bi bi-person-check" aria-hidden="true"></i></span><h1>You’re already signed in</h1><p>Your Campus-Flow workspace is ready. Use the navigation to continue, or sign out before opening a public sign-in or registration page.</p><a class="btn btn-primary-green" href="{% url 'dashboard:home' %}">Go to my dashboard <i class="bi bi-arrow-right ms-2" aria-hidden="true"></i></a></section>{% endif %}
+      {% block content %}{% endblock %}
+    </section>
+  </main>
+</div>
+{% else %}<main id="main-content">{% block public_content %}{% endblock %}</main>{% endif %}
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script><script src="{% static 'js/campus-flow.js' %}"></script>
+</body></html>

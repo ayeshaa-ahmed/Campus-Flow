@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block title %}Delete account{% endblock %}
+{% block breadcrumb %}People / Delete account{% endblock %}
+{% block content %}
+<section class="panel">
+  <span class="eyebrow text-green">ACCOUNT MANAGEMENT</span>
+  <h1>Delete {{ person.get_full_name|default:person.username }}?</h1>
+  <p>This permanently removes this account if no protected course or attendance records depend on it.</p>
+  <div class="heading-actions justify-content-start">
+    <form method="post">{% csrf_token %}<button class="btn btn-danger" type="submit">Confirm deletion</button></form>
+    <a class="btn btn-outline-green" href="{% url 'accounts:person_detail' person.pk %}">Cancel</a>
+  </div>
+</section>
+{% endblock %}
