@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block title %}My profile{% endblock %}
+{% block breadcrumb %}My profile{% endblock %}
+{% block content %}
+<div class="page-heading">
+  <div>
+    <span class="eyebrow text-green">STUDENT PROFILE</span>
+    <h1>My profile</h1>
+    <p>Your identification and academic information.</p>
+  </div>
+</div>
+<section class="panel profile-card">
+  <span class="profile-avatar">{{ user.first_name|default:user.username|slice:':1'|upper }}</span>
+  <div>
+    <h2>{{ user.get_full_name|default:user.username }}</h2>
+    <p>{{ user.email }}</p>
+    <dl class="detail-list">
+      <dt>Student ID</dt><dd>{{ profile.student_id|default:'—' }}</dd>
+      <dt>Semester</dt><dd>{{ profile.get_semester_display|default:'—' }}</dd>
+      <dt>Academic session</dt><dd>{{ profile.academic_session|default:'—' }}</dd>
+      <dt>Department</dt><dd>{{ profile.department|default:'—' }}</dd>
+      <dt>Year</dt><dd>{{ profile.year_level|default:'—' }}</dd>
+      <dt>Phone</dt><dd>{{ profile.phone|default:'—' }}</dd>
+    </dl>
+  </div>
+</section>
+{% endblock %}
