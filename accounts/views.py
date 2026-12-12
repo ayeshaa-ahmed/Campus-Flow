@@ -136,8 +136,13 @@ def person_detail(request, user_id):
                 deletion_block_reason = 'This is the last active administrator with essential administrative privileges.'
             elif user.is_superuser and not remaining.filter(is_superuser=True).exists():
                 deletion_block_reason = 'This is the last active superuser.'
+    has_active_enrollments = (
+        enrollments.filter(status=Enrollment.Status.ACTIVE).exists()
+        if enrollments is not None else False
+    )
     return render(request, 'admin_dashboard/person_detail.html',
                   {'person': user, 'courses': courses, 'enrollments': enrollments,
+                   'has_active_enrollments': has_active_enrollments,
                    'deletion_block_reason': deletion_block_reason})
 
 

@@ -8,7 +8,7 @@
     <h1>{{ person.get_full_name|default:person.username }}</h1>
     <p>{{ person.get_role_display }} account details.</p>
   </div>
-  <a class="btn btn-outline-green" href="{% url 'accounts:person_edit' person.pk %}">Edit details</a>
+  {% if person.role != 'admin' %}<a class="btn btn-outline-green" href="{% url 'accounts:person_edit' person.pk %}">Edit details</a>{% endif %}
 </div>
 <div class="detail-grid">
   <section class="panel">
@@ -17,16 +17,25 @@
       <dt>Username</dt><dd>{{ person.username }}</dd>
       <dt>Email</dt><dd>{{ person.email|default:'Not provided' }}</dd>
       <dt>Account status</dt><dd>{% if person.is_active %}Active{% else %}Inactive{% endif %}</dd>
+      {% if person.role == 'admin' %}<dt>Access</dt><dd>{% if person.is_staff %}Superuser access{% else %}Administrator access{% endif %}</dd>{% endif %}
+      {% if person.role == 'student' and person.student_profile.semester %}<dt>Semester</dt><dd>Semester {{ person.student_profile.semester }}</dd>{% endif %}
+      {% if person.role == 'student' and person.student_profile.academic_session %}<dt>Academic session</dt><dd>{{ person.student_profile.academic_session }}</dd>{% endif %}
     </dl>
     <div class="heading-actions justify-content-start">
       <form method="post" action="{% url 'accounts:toggle_account' person.pk %}">{% csrf_token %}<button class="btn {% if person.is_active %}btn-outline-danger{% else %}btn-primary-green{% endif %}">{% if person.is_active %}Deactivate account{% else %}Activate account{% endif %}</button></form>
-      <a class="btn btn-outline-danger" href="{% url 'accounts:person_delete' person.pk %}">Delete account</a>
+      {% if not deletion_block_reason %}<a class="btn btn-outline-danger" href="{% url 'accounts:person_delete' person.pk %}">Delete account</a>{% endif %}
     </div>
   </section>
+  {% if deletion_block_reason %}<p class="alert alert-warning" role="alert">{{ deletion_block_reason }}</p>{% endif %}
   <section class="panel">
     <span class="eyebrow text-green">ACADEMICS</span>
     <h2>{% if person.role == 'teacher' %}Assigned courses{% else %}Enrolled courses{% endif %}</h2>
-    {% for course in courses %}<div class="list-row"><div><strong>{{ course.code }} · {{ course.title }}</strong><small>{{ course.credit_hours }} credit hours</small></div><span class="pill {% if course.is_active %}pill-active{% else %}pill-inactive{% endif %}">{% if course.is_active %}Active{% else %}Inactive{% endif %}</span></div>{% empty %}<div class="empty-state"><span>No courses linked to this account yet.</span></div>{% endfor %}
+    {% if person.role == 'student' %}
+      {% if not has_active_enrollments %}<div class="empty-state"><span>No active course enrollments.</span></div>{% endif %}
+      {% for enrollment in enrollments %}<div class="list-row"><div><strong>{{ enrollment.course.code }} · {{ enrollment.course.title }}</strong><small>{{ enrollment.course.credit_hours }} credit hours</small></div><span class="pill {% if enrollment.status == 'active' %}pill-active{% else %}pill-inactive{% endif %}">{% if enrollment.status == 'active' %}Active enrollment{% else %}Inactive enrollment{% endif %}</span>{% if not enrollment.course.is_active %}<span class="pill pill-inactive">Course inactive</span>{% endif %}</div>{% endfor %}
+    {% else %}
+      {% for course in courses %}<div class="list-row"><div><strong>{{ course.code }} · {{ course.title }}</strong><small>{{ course.credit_hours }} credit hours</small></div><span class="pill {% if course.is_active %}pill-active{% else %}pill-inactive{% endif %}">{% if course.is_active %}Active{% else %}Inactive{% endif %}</span></div>{% empty %}<div class="empty-state"><span>No courses linked to this account yet.</span></div>{% endfor %}
+    {% endif %}
   </section>
 </div>
 {% endblock %}
