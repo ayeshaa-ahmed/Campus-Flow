@@ -37,6 +37,9 @@ jobs:
       - name: Check database migrations
         run: python manage.py makemigrations --check --dry-run
 
+      - name: Collect static files
+        run: python manage.py collectstatic --no-input
+
       - name: Run automated test suite
         run: python manage.py test --verbosity 2
 
