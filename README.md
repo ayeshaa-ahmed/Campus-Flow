@@ -18,7 +18,7 @@ The system aims to simplify academic management by bringing essential student an
 |---|---|
 | Languages | Python (68%), HTML (19.8%), CSS (10.9%), JavaScript (1.3%) |
 | Backend | Python, Django, Gunicorn |
-| Database | SQLite, PostgreSQL (via `DATABASE_URL`, if configured) |
+| Database | SQLite
 | Static Files | WhiteNoise |
 | CI/CD | GitHub Actions |
 | Deployment | Render |
