@@ -36,7 +36,7 @@ class AttendancePermissionAndSummaryTests(TestCase):
         response = self.client.get(url)
         self.assertEqual(response.status_code, 200)
         response = self.client.post(url, {'date': '2026-10-01', f'attendance_{self.enrollment.pk}': 'present'})
-        self.assertRedirects(response, f'{url}?date=2026-10-01')
+        self.assertRedirects(response, reverse('attendance:history', args=[self.course.pk]))
         entry = Attendance.objects.get(enrollment=self.enrollment, date='2026-10-01')
         self.assertEqual(entry.status, Attendance.Status.PRESENT)
         self.assertEqual(entry.recorded_by, self.teacher.teacher_profile)
