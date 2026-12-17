@@ -72,8 +72,8 @@ def record_attendance(request, course_id):
                                           'recorded_by': request.user.teacher_profile},
                             )
                             entry.full_clean()
-                    messages.success(request, f'Attendance saved for {selected_date:%b %d, %Y}.')
-                    return redirect(f'{request.path}?date={selected_date.isoformat()}')
+                    messages.success(request, 'Attendance saved successfully.')
+                    return redirect('attendance:history', course_id=course.pk)
                 except (IntegrityError, ValidationError):
                     form.add_error(None, 'Attendance could not be saved. Refresh the page and try again.')
     existing = {entry.enrollment_id: entry for entry in Attendance.objects.filter(enrollment__in=enrollments, date=selected_date)}

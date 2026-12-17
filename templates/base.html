@@ -10,6 +10,18 @@
 </head>
 <body class="{% if user.is_authenticated %}app-body{% else %}public-body{% endif %}">
 <a class="skip-link" href="#main-content">Skip to main content</a>
+<div class="page-loader" id="pageLoader" role="status" aria-live="polite" aria-label="Loading" hidden>
+  <div class="loader-content">
+    <div class="loader-art" aria-hidden="true">
+      <span class="loader-bubble loader-bubble-one"></span>
+      <span class="loader-bubble loader-bubble-two"></span>
+      <span class="loader-star loader-star-one">✦</span>
+      <span class="loader-star loader-star-two">✧</span>
+      <span class="loader-spinner"></span>
+    </div>
+    <p>Loading your campus...</p>
+  </div>
+</div>
 {% if user.is_authenticated %}
 <div class="app-shell">
   <aside class="sidebar" id="sidebar">
